@@ -1,0 +1,8 @@
+torch
+numpy
+matplotlib
+pandas
+# Partie B (fine-tuning GPT-2)
+transformers
+datasets
+accelerate
