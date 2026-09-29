@@ -2,7 +2,8 @@ torch
 numpy
 matplotlib
 pandas
-# Partie B (fine-tuning GPT-2)
+# Part B (GPT-2 fine-tuning)
 transformers
 datasets
 accelerate
+jupyter

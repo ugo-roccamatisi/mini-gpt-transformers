@@ -1,52 +1,55 @@
-# TP : Transformers, mini-GPT from scratch
+# Transformers: a mini-GPT from scratch
 
-Travaux pratiques de deep learning (PyTorch) : implémentation d'un petit GPT causal au niveau caractère, entraîné sur Tiny Shakespeare, puis fine-tuning d'un GPT-2 pré-entraîné avec Hugging Face.
+Deep learning lab in PyTorch: implementing a small character-level causal GPT and training it on Tiny Shakespeare, running controlled ablations, then fine-tuning a pre-trained GPT-2 with Hugging Face to compare training from scratch with adapting a pre-trained model.
 
-## Contenu
+![Ablations of the mini-GPT: validation curves and effect of each change](docs/ablations.png)
 
-**Partie A : mini-GPT from scratch**
-- Tokenisation char-level, embeddings et embeddings positionnels
-- Self-attention causale, version naïve puis vectorisée multi-head (avec vérification d'équivalence et comparaison de coût)
-- Bloc Transformer, modèle GPT, génération autorégressive
-- Entraînement et ablations (learning rate, profondeur, nombre de têtes, taille de contexte, dropout), un seul paramètre modifié à la fois
+## Highlights
 
-**Partie B : fine-tuning de GPT-2** (GPU recommandé)
-- Chargement de GPT-2, préparation du dataset, `Trainer` Hugging Face
-- Comparaison "entraîner de zéro" vs "adapter un modèle pré-entraîné"
+- **Attention built step by step**: a naive single-head causal self-attention, then the vectorized multi-head version, checked against each other (difference 1e-7) and against a causality test (future tokens have exactly zero effect on past logits).
+- **Full GPT**: token and position embeddings, pre-norm Transformer blocks, autoregressive generation with temperature and greedy decoding.
+- **Ablations, one parameter at a time**: learning rate, depth, number of heads, context length and dropout. Within 300 iterations, what speeds up learning (learning rate, short context, no dropout) matters far more than capacity.
+- **Fine-tuning GPT-2** (Part B): dataset preparation with the BPE tokenizer, Hugging Face `Trainer`, and losses converted to bits per character to compare fairly with the character-level model.
 
-## Principaux résultats des ablations
+## Ablation results
 
-| Modification | val loss | écart à la réf. |
+| Change | Validation loss | Gap to reference |
 |---|---:|---:|
-| référence (4 couches, 4 têtes, contexte 128, lr 1e-3) | 2.305 | |
+| reference (4 layers, 4 heads, context 128, lr 1e-3) | 2.305 | |
 | lr 3e-4 | 2.479 | +0.17 |
-| profondeur 1 | 2.429 | +0.12 |
-| profondeur 8 | 2.231 | -0.07 |
-| 1 tête | 2.220 | -0.09 |
-| 8 têtes | 2.313 | +0.01 |
-| contexte 16 | 2.212 | -0.09 |
-| dropout 0 | 2.239 | -0.07 |
+| depth 1 | 2.429 | +0.12 |
+| depth 8 | 2.231 | −0.07 |
+| 1 head | 2.220 | −0.09 |
+| 8 heads | 2.313 | +0.01 |
+| context 16 | 2.212 | −0.09 |
+| dropout 0 | 2.239 | −0.07 |
 
-À 300 itérations, les modèles sortent à peine du plateau bigramme : les écarts reflètent surtout la vitesse d'apprentissage de chaque configuration plutôt que sa qualité finale (analyse détaillée dans le notebook).
+After 300 iterations the models are only just leaving the bigram plateau, so these gaps mostly reflect how fast each configuration learns rather than its final quality (detailed analysis in the notebook).
 
-## Structure
+## Repository layout
 
+```text
+.
+├── mini_gpt_transformers.ipynb   # the lab
+├── tinyshakespeare.txt           # corpus (downloaded again if missing)
+├── abl_cache/                    # checkpoints of the ablation runs (reloaded instead of retrained)
+├── docs/                         # Figures used in this README
+└── requirements.txt
 ```
-ODL_lab_transformers_2026.ipynb   notebook du TP
-tinyshakespeare.txt               corpus (retéléchargé automatiquement s'il manque)
-abl_cache/                        checkpoints des runs d'ablation (rechargés au lieu de réentraîner)
-requirements.txt
-```
 
-## Lancer le notebook
+## Run it
 
 ```bash
 pip install -r requirements.txt
-jupyter notebook ODL_lab_transformers_2026.ipynb
+jupyter notebook mini_gpt_transformers.ipynb
 ```
 
-Les runs d'ablation déjà présents dans `abl_cache/` sont rechargés automatiquement ; supprimer le dossier pour tout réentraîner. La partie B est pensée pour Colab ou une machine avec GPU.
+The ablation runs stored in `abl_cache/` are reloaded automatically; delete the folder to retrain them. Part B is meant for Colab or a machine with a GPU. In the saved run, the Hugging Face Hub was not reachable, so Part B was validated end to end with a small random GPT-2 and a local tokenizer rather than executed with the pre-trained weights.
 
-## Données
+## Data
 
-Tiny Shakespeare, issu du dépôt [karpathy/char-rnn](https://github.com/karpathy/char-rnn).
+Tiny Shakespeare, from the [karpathy/char-rnn](https://github.com/karpathy/char-rnn) repository.
+
+## Context
+
+Lab of the deep learning course at Centrale Lille. The lab statement and starter code were provided by the teaching staff; the implementation, experiments and analysis are my own. More on my [portfolio](https://ugo-roccamatisi.github.io).
