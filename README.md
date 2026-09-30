@@ -32,7 +32,6 @@ After 300 iterations the models are only just leaving the bigram plateau, so the
 .
 ├── mini_gpt_transformers.ipynb   # the lab
 ├── tinyshakespeare.txt           # corpus (downloaded again if missing)
-├── abl_cache/                    # checkpoints of the ablation runs (reloaded instead of retrained)
 ├── docs/                         # Figures used in this README
 └── requirements.txt
 ```
@@ -44,7 +43,7 @@ pip install -r requirements.txt
 jupyter notebook mini_gpt_transformers.ipynb
 ```
 
-The ablation runs stored in `abl_cache/` are reloaded automatically; delete the folder to retrain them. Part B is meant for Colab or a machine with a GPU. In the saved run, the Hugging Face Hub was not reachable, so Part B was validated end to end with a small random GPT-2 and a local tokenizer rather than executed with the pre-trained weights.
+The ablation runs are saved locally in `abl_cache/` and reloaded if the kernel restarts. Part B is meant for Colab or a machine with a GPU. In the saved run, the Hugging Face Hub was not reachable, so Part B was validated end to end with a small random GPT-2 and a local tokenizer rather than executed with the pre-trained weights.
 
 ## Data
 
