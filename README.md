@@ -34,6 +34,7 @@ After 300 iterations the models are only just leaving the bigram plateau, so the
 .
 ├── mini_gpt_transformers.ipynb   # the lab
 ├── tinyshakespeare.txt           # corpus (downloaded again if missing)
+├── report/                       # Report (PDF, in French)
 ├── docs/                         # Figures used in this README
 └── requirements.txt
 ```
