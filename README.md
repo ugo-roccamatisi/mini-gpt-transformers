@@ -1,6 +1,6 @@
 # Transformers: a mini-GPT from scratch
 
-Deep learning lab in PyTorch: implementing a small character-level causal GPT and training it on Tiny Shakespeare, running controlled ablations, then fine-tuning a pre-trained GPT-2 with Hugging Face to compare training from scratch with adapting a pre-trained model.
+Deep learning lab in PyTorch: implementing a small character-level causal GPT and training it on Tiny Shakespeare, and running controlled ablations. The code to fine-tune a pre-trained GPT-2 with Hugging Face is also included, but it has not been run with the real GPT-2 weights yet.
 
 **Report (in French, 3 pages): [report/report_mini_gpt.pdf](report/report_mini_gpt.pdf)**
 
@@ -11,7 +11,7 @@ Deep learning lab in PyTorch: implementing a small character-level causal GPT an
 - **Attention built step by step**: a naive single-head causal self-attention, then the vectorized multi-head version, checked against each other (difference 1e-7) and against a causality test (future tokens have exactly zero effect on past logits).
 - **Full GPT**: token and position embeddings, pre-norm Transformer blocks, autoregressive generation with temperature and greedy decoding.
 - **Ablations, one parameter at a time**: learning rate, depth, number of heads, context length and dropout. Within 300 iterations, what speeds up learning (learning rate, short context, no dropout) matters far more than capacity.
-- **Fine-tuning GPT-2** (Part B): dataset preparation with the BPE tokenizer, Hugging Face `Trainer`, and losses converted to bits per character to compare fairly with the character-level model.
+- **Fine-tuning GPT-2** (Part B, prepared but not yet run with the real weights): dataset preparation with the BPE tokenizer, Hugging Face `Trainer`, and losses converted to bits per character to compare fairly with the character-level model.
 
 ## Ablation results
 
