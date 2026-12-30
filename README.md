@@ -2,6 +2,8 @@
 
 Deep learning lab in PyTorch: implementing a small character-level causal GPT and training it on Tiny Shakespeare, running controlled ablations, then fine-tuning a pre-trained GPT-2 with Hugging Face to compare training from scratch with adapting a pre-trained model.
 
+**Report (in French, 3 pages): [report/report_mini_gpt.pdf](report/report_mini_gpt.pdf)**
+
 ![Ablations of the mini-GPT: validation curves and effect of each change](docs/ablations.png)
 
 ## Highlights
